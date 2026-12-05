@@ -231,8 +231,9 @@ class AjaKumoInstance extends InstanceBase {
 
 		if (password) {
 			this.log('debug', 'Attempting to get auth cookies')
+			let authResponse
 			try {
-				const authResponse = await got
+				authResponse = await got
 					.post(`http://${ip}/authenticator/login`, {
 						form: {
 							password_provided: password,
